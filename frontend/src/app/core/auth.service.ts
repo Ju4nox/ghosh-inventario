@@ -12,7 +12,7 @@ export class AuthService {
 
   login(username: string, password: string): boolean {
     const cleanUser = username.trim();
-    if (cleanUser === 'admin' && password === 'admin') {
+    if (cleanUser === 'admin' && password === 'holA123') {
       try {
         sessionStorage.setItem(STORAGE_KEY, cleanUser);
       } catch {

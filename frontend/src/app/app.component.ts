@@ -131,7 +131,7 @@ interface BeforeInstallPromptEvent extends Event {
           <div class="mt-6 pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-[12px] text-[#a1a1aa]">
             <span>Acceso por defecto</span>
             <code class="px-2 py-0.5 rounded bg-[#0a0a0a] border border-[#262626] text-[#fafafa] font-mono text-[11px]">
-              admin / admin
+              admin / holA123
             </code>
           </div>
         </div>
@@ -706,7 +706,7 @@ export class AppComponent implements OnInit {
     this.loginError.set(null);
     const ok = this.auth.login(this.loginUsername, this.loginPassword);
     if (!ok) {
-      this.loginError.set('Credenciales inválidas. Usa usuario "admin" y contraseña "admin".');
+      this.loginError.set('Credenciales inválidas. Usa usuario "admin" y contraseña "holA123".');
       return;
     }
     this.loginPassword = '';

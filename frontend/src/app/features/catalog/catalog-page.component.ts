@@ -74,9 +74,6 @@ interface AuditDialogState {
           <h1 class="text-[24px] font-semibold tracking-tight text-[#fafafa]">
             Catálogo
           </h1>
-          <p class="mt-1 text-[13px] text-[#a1a1aa]">
-            Consulta códigos, pesos, empaques, precios y stock actual.
-          </p>
         </div>
         <div
           class="w-9 h-9 rounded-[8px] grid place-items-center bg-[#111111] border border-[#262626] text-[#a1a1aa] shrink-0"
@@ -87,7 +84,7 @@ interface AuditDialogState {
       </div>
 
       <!-- Tarjetas de Resumen (Estilo shadcn/ui monocromo) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <article class="glass-card p-5">
           <div class="flex items-center justify-between gap-4">
             <span class="text-[12px] font-medium text-[#a1a1aa]">Productos encontrados</span>
@@ -104,26 +101,9 @@ interface AuditDialogState {
           >
             {{ loaded() ? formatQuantity(total()) : '—' }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">{{ resultCaption() }}</p>
         </article>
 
         <article class="glass-card p-5">
-          <div class="flex items-center justify-between gap-4">
-            <span class="text-[12px] font-medium text-[#a1a1aa]">Información de precios</span>
-            <lucide-icon
-              [img]="icons.DollarSign"
-              [size]="16"
-              [strokeWidth]="1.5"
-              class="text-[#a1a1aa]"
-            ></lucide-icon>
-          </div>
-          <div class="mt-2 text-[20px] font-semibold text-[#fafafa]">Lista de precios</div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            Precio unitario y precio con IVA (19%)
-          </p>
-        </article>
-
-        <article class="glass-card p-5 sm:col-span-2 lg:col-span-1">
           <div class="flex items-center justify-between gap-4">
             <span class="text-[12px] font-medium text-[#a1a1aa]">Alertas de stock y lotes</span>
             <lucide-icon
@@ -133,25 +113,9 @@ interface AuditDialogState {
               class="text-[#a1a1aa]"
             ></lucide-icon>
           </div>
-          <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
-            {{
-              alertSummary()
-                ? (alertSummary()!.total_alertas_stock + alertSummary()!.total_alertas_lotes)
-                : lowStockCount()
-            }}
+          <div class="mt-2 text-[20px] font-semibold text-[#fafafa]">
+            <a routerLink="/demanda" class="text-[#fafafa] underline hover:text-[#d4d4d8]">Ver alertas</a>
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            @if (alertSummary(); as alerts) {
-              {{ alerts.total_alertas_stock }} stock crítico · {{ alerts.total_alertas_lotes }} lotes por vencer/vencidos ·
-              <a routerLink="/demanda" class="text-[#fafafa] underline hover:text-[#d4d4d8]">Ver alertas</a>
-            } @else {
-              {{
-                lowStockCount() > 0
-                  ? 'Artículos con menos de 10 unidades en página'
-                  : 'Stock saludable en esta página'
-              }}
-            }
-          </p>
         </article>
       </div>
 

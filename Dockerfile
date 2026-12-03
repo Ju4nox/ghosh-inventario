@@ -26,6 +26,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+COPY db ./db
 COPY --from=frontend-build /frontend/dist/ghosh/browser ./frontend_dist
 
 EXPOSE 8000

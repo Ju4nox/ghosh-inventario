@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+import time
 
 from fastapi import Body, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,9 +20,35 @@ from app.sales import CancelOrderRequest, DispatchOrderRequest, ExpireReservatio
 from app.receipt_excel import MAX_EXCEL_BYTES, preview_receipt_workbook
 
 
+def _ensure_database_initialized() -> None:
+    """Inicializa esquema y catálogo semilla si la base PostgreSQL parte vacía (despliegue cloud)."""
+    init_dir = Path(__file__).resolve().parent.parent / "db" / "init"
+    schema_file = init_dir / "01_schema.sql"
+    seed_file = init_dir / "02_seed.sql"
+    if not schema_file.is_file() or not seed_file.is_file():
+        return
+
+    for attempt in range(15):
+        try:
+            with pool.connection(timeout=5) as conn:
+                conn.autocommit = True
+                exists_row = conn.execute("SELECT to_regclass('public.producto')").fetchone()
+                if exists_row is None or exists_row[0] is None:
+                    conn.execute(schema_file.read_text(encoding="utf-8"))
+                count_row = conn.execute("SELECT COUNT(*) FROM producto").fetchone()
+                if count_row is not None and count_row[0] == 0:
+                    conn.execute(seed_file.read_text(encoding="utf-8"))
+                return
+        except Exception:
+            if attempt == 14:
+                return
+            time.sleep(2)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     pool.open(wait=False)  # no bloquea el arranque si la base aún no responde
+    _ensure_database_initialized()
     yield
     pool.close()
 

@@ -97,9 +97,6 @@ interface ReceiptFeedback {
           >
             <div>
               <h2 class="text-[15px] font-semibold text-[#fafafa]">Registrar un lote</h2>
-              <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                Completa los datos de la mercadería recibida.
-              </p>
             </div>
             <span class="badge w-fit">UNA RECEPCIÓN</span>
           </div>
@@ -224,8 +221,7 @@ interface ReceiptFeedback {
               class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <p class="hint max-w-xl">
-                Los productos con trazabilidad requieren fecha de vencimiento. Si vuelves a recibir
-                el mismo lote, la fecha debe coincidir.
+                Los productos con trazabilidad requieren fecha de vencimiento.
               </p>
               <button
                 type="submit"
@@ -698,41 +694,9 @@ interface ReceiptFeedback {
                 }
               </div>
 
-              <label
-                class="sm:col-span-2 glass-subtle p-3.5 flex items-start gap-3 cursor-pointer"
-              >
-                <input
-                  id="receipt-excel-lot-confirm"
-                  name="excelLotConfirm"
-                  type="checkbox"
-                  [(ngModel)]="excelLotConfirmed"
-                  required
-                  class="mt-0.5 w-4 h-4 accent-[#fafafa]"
-                />
-                <span class="text-[12px] text-[#fafafa] leading-relaxed">
-                  Confirmo que la lista no trae lotes reales y acepto generar códigos internos para
-                  esta recepción.
-                </span>
-              </label>
-
-              <div class="sm:col-span-2 hint glass-subtle p-3.5">
-                El archivo no contiene lotes. Se creará un código interno por artículo y fila,
-                visible en el historial. Esto no sustituye el lote real del proveedor. La cantidad
-                recibida será exactamente <strong class="text-[#fafafa]">UNIDAD X CAJA</strong>. Los
-                decimales se redondean a la precisión admitida; para artículos nuevos, UNIDAD X CAJA
-                se redondea a unidades enteras. Los artículos existentes suman stock. Si el Código I
-                no existe, se crea el producto con ARTICULO, PESO, UNIDAD X CAJA y PRECIO X UNIDAD;
-                para crearlo se requiere Código I único. Los nuevos se crean en Lista de precios,
-                como unidad y sin trazabilidad activada.
-              </div>
-
               <div
-                class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4"
               >
-                <p class="hint max-w-xl">
-                  Revisaremos las filas antes de guardar. Si hay un dato inválido, no se registrará
-                  ninguna recepción.
-                </p>
                 <button
                   id="receipt-excel-submit"
                   type="submit"
@@ -1188,8 +1152,7 @@ export class ReceiptPageComponent implements OnInit {
         preview.selected_sheet &&
         preview.batch_ref &&
         preview.valid_rows > 0 &&
-        (preview.errors ?? []).length === 0 &&
-        this.excelLotConfirmed,
+        (preview.errors ?? []).length === 0,
     );
   }
 
@@ -1210,7 +1173,7 @@ export class ReceiptPageComponent implements OnInit {
         id_usuario: Number(this.excelOperator),
         hoja: preview.selected_sheet,
         batch_ref: preview.batch_ref,
-        acepta_lote_interno: this.excelLotConfirmed,
+        acepta_lote_interno: true,
         fecha_vencimiento: this.excelCommonExpiration() || undefined,
       })
       .subscribe({

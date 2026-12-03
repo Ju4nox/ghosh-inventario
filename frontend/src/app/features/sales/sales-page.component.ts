@@ -635,9 +635,6 @@ interface SaleFeedback {
             <h2 id="sale-summary-heading" class="text-[15px] font-semibold text-[#fafafa]">
               Sumario pre venta
             </h2>
-            <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-              Solo aparecen los productos con cantidades seleccionadas.
-            </p>
           </div>
           <span id="sale-line-count" class="badge">
             {{
@@ -772,12 +769,8 @@ interface SaleFeedback {
 
         <!-- Botón de confirmación -->
         <div
-          class="p-5 border-t border-[#262626] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="p-5 border-t border-[#262626] flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4"
         >
-          <p class="hint max-w-xl">
-            Al registrar la nota se reserva el inventario por FEFO, se genera el pedido activo en
-            Pedidos y se audita la operación en Movimientos.
-          </p>
           <button
             id="sale-submit"
             type="button"

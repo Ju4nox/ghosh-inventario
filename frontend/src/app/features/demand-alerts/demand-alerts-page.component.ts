@@ -44,7 +44,7 @@ import {
             Demanda y alertas de control
           </h1>
           <p class="mt-1 text-[13px] text-[#a1a1aa]">
-            Monitoreo en tiempo real de stock crítico y lotes por vencer o vencidos (GHOSH-19), junto al ranking de mayor y menor demanda por período con exportación CSV (GHOSH-18).
+            Monitoreo en tiempo real de stock crítico y lotes por vencer o vencidos (GHOSH-19), junto al ranking de mayor y menor demanda por período.
           </p>
         </div>
 
@@ -70,9 +70,6 @@ import {
               <h2 id="alerts-heading" class="text-[16px] font-semibold text-[#fafafa]">
                 Alertas de stock crítico y lotes por vencer / vencidos
               </h2>
-              <p class="text-[12px] text-[#a1a1aa]">
-                Detecta artículos bajo el umbral crítico y lotes con fecha de vencimiento vencida o dentro de la ventana configurada.
-              </p>
             </div>
             <span class="badge">GHOSH-19</span>
           </div>
@@ -632,7 +629,7 @@ import {
                     Menor demanda (Baja rotación)
                   </h3>
                   <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                    Artículos con menor salida para controlar sobrestock o vencimientos.
+                    Artículos con menor salida.
                   </p>
                 </div>
                 <span class="badge badge-slate">Top {{ leastDemanded().length }}</span>
