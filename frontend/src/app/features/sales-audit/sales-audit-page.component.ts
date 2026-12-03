@@ -64,9 +64,6 @@ const AUDIT_PAGE_SIZE = 30;
           <div id="audit-net-amount" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(summary().monto_neto_activo) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            {{ formatQuantity(summary().pendientes + summary().despachados) }} notas vigentes/despachadas
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -77,9 +74,6 @@ const AUDIT_PAGE_SIZE = 30;
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(summary().monto_despachado) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            {{ formatQuantity(summary().despachados) }} notas cerradas
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -90,9 +84,6 @@ const AUDIT_PAGE_SIZE = 30;
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(summary().monto_pendiente) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            {{ formatQuantity(summary().pendientes) }} notas pendientes
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -103,9 +94,6 @@ const AUDIT_PAGE_SIZE = 30;
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(summary().monto_anulado) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            {{ formatQuantity(summary().anulados) }} anuladas (excluidas del neto)
-          </p>
         </article>
       </div>
 

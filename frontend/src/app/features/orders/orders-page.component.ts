@@ -69,9 +69,6 @@ interface OrderFeedback {
           <div id="orders-pending-count" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatQuantity(summary().pendientes) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            Por entregar: {{ formatMoney(summary().monto_pendiente) }}
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -82,9 +79,6 @@ interface OrderFeedback {
           <div id="orders-dispatched-count" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatQuantity(summary().despachados) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            Despachado: {{ formatMoney(summary().monto_despachado) }}
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -95,9 +89,6 @@ interface OrderFeedback {
           <div id="orders-cancelled-count" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatQuantity(summary().anulados) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            Anulado: {{ formatMoney(summary().monto_anulado) }}
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -108,9 +99,6 @@ interface OrderFeedback {
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(Number(summary().monto_pendiente) + Number(summary().monto_despachado)) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            Pendientes + despachados
-          </p>
         </article>
       </div>
 

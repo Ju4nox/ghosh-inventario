@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import {
   AlertTriangle,
   ArrowRight,
@@ -34,7 +33,7 @@ import {
 @Component({
   selector: 'app-demand-alerts-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <section class="space-y-8 animate-fade-up">
       <!-- Encabezado -->
@@ -43,9 +42,6 @@ import {
           <h1 class="text-[24px] font-semibold tracking-tight text-[#fafafa]">
             Demanda y alertas de control
           </h1>
-          <p class="mt-1 text-[13px] text-[#a1a1aa]">
-            Monitoreo en tiempo real de stock crítico y lotes por vencer o vencidos (GHOSH-19), junto al ranking de mayor y menor demanda por período.
-          </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -71,7 +67,6 @@ import {
                 Alertas de stock crítico y lotes por vencer / vencidos
               </h2>
             </div>
-            <span class="badge">GHOSH-19</span>
           </div>
 
           <!-- KPIs de Alertas -->
@@ -84,7 +79,6 @@ import {
               <div id="alerts-out-count" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
                 {{ alertSummary().productos_agotados }}
               </div>
-              <p class="mt-1 text-[12px] text-[#a1a1aa]">Disponible en 0 unidades vigentes</p>
             </article>
 
             <article class="glass-card p-5">
@@ -108,9 +102,6 @@ import {
               <div id="alerts-expired-lots-count" class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
                 {{ alertSummary().lotes_vencidos }}
               </div>
-              <p class="mt-1 text-[12px] text-[#a1a1aa]">
-                {{ formatQuantity(alertSummary().unidades_vencidas) }} unidades retenidas
-              </p>
             </article>
 
             <article class="glass-card p-5">
@@ -229,9 +220,6 @@ import {
                   <h3 id="lot-alerts-title" class="text-[15px] font-semibold text-[#fafafa]">
                     Lotes vencidos y próximos a vencer
                   </h3>
-                  <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                    Ordenados por prioridad FEFO (más urgente primero).
-                  </p>
                 </div>
                 <span class="badge" [class]="lotAlerts().length ? 'badge-rose' : 'badge-emerald'">
                   {{ lotAlerts().length }} lotes
@@ -295,9 +283,6 @@ import {
                   <h3 id="stock-alerts-title" class="text-[15px] font-semibold text-[#fafafa]">
                     Productos con stock crítico o agotado
                   </h3>
-                  <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                    Basado en stock no vencido ni reservado. <a routerLink="/recepcion" class="underline hover:text-[#fafafa]">Ir a recepción</a>
-                  </p>
                 </div>
                 <span class="badge" [class]="stockAlerts().length ? 'badge-amber' : 'badge-emerald'">
                   {{ stockAlerts().length }} SKUs
@@ -360,9 +345,6 @@ import {
               <h2 id="demand-heading" class="text-[16px] font-semibold text-[#fafafa]">
                 Ranking de mayor y menor demanda por período
               </h2>
-              <p class="text-[12px] text-[#a1a1aa]">
-                Calculado sobre pedidos confirmados y despachados (excluye pedidos cancelados o expirados).
-              </p>
             </div>
             <div class="flex items-center gap-2">
               <span class="badge">GHOSH-18</span>
@@ -567,9 +549,6 @@ import {
                   <h3 id="top-demand-heading" class="text-[15px] font-semibold text-[#fafafa]">
                     Mayor demanda (Más solicitados)
                   </h3>
-                  <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                    Prioridad para asegurar reposición y stock de seguridad.
-                  </p>
                 </div>
                 <span class="badge badge-emerald">Top {{ mostDemanded().length }}</span>
               </div>
@@ -628,9 +607,6 @@ import {
                   <h3 id="low-demand-heading" class="text-[15px] font-semibold text-[#fafafa]">
                     Menor demanda (Baja rotación)
                   </h3>
-                  <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-                    Artículos con menor salida.
-                  </p>
                 </div>
                 <span class="badge badge-slate">Top {{ leastDemanded().length }}</span>
               </div>
@@ -713,8 +689,8 @@ export class DemandAlertsPageComponent implements OnInit {
 
   readonly viewTabs: Array<{ value: 'todos' | 'alertas' | 'demanda'; label: string }> = [
     { value: 'todos', label: 'Vista completa' },
-    { value: 'alertas', label: 'Alertas (GHOSH-19)' },
-    { value: 'demanda', label: 'Demanda y CSV (GHOSH-18)' },
+    { value: 'alertas', label: 'Alertas' },
+    { value: 'demanda', label: 'Demanda y CSV' },
   ];
   readonly activeView = signal<'todos' | 'alertas' | 'demanda'>('todos');
 

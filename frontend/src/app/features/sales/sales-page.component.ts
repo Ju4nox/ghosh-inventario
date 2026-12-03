@@ -95,13 +95,6 @@ interface SaleFeedback {
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ summaryLines().length }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">
-            {{
-              summaryLines().length === 1
-                ? '1 línea activa'
-                : summaryLines().length + ' líneas activas'
-            }}
-          </p>
         </article>
 
         <article class="glass-card p-5">
@@ -117,7 +110,6 @@ interface SaleFeedback {
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatQuantity(totalUnits()) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">Cajas convertidas + sueltos</p>
         </article>
 
         <article class="glass-card p-5">
@@ -133,7 +125,6 @@ interface SaleFeedback {
           <div class="mt-2 text-[24px] font-semibold text-[#fafafa] tabular-nums">
             {{ formatMoney(saleTotal()) }}
           </div>
-          <p class="mt-1 text-[12px] text-[#a1a1aa]">Descuento FEFO automático</p>
         </article>
       </div>
 
